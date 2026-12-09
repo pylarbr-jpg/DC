@@ -435,7 +435,7 @@
       color: #32bcad;
     }
 
-    /* PIX MODAL */
+    /* SHARED MODAL STYLES */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -455,24 +455,6 @@
     .modal-overlay.open {
       opacity: 1;
       pointer-events: auto;
-    }
-
-    .pix-modal {
-      width: 100%;
-      max-width: 360px;
-      background: #14151a;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 22px;
-      padding: 22px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.15);
-      text-align: center;
-      transform: translateY(18px) scale(0.96);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-
-    .modal-overlay.open .pix-modal {
-      transform: translateY(0) scale(1);
     }
 
     .modal-close {
@@ -573,11 +555,281 @@
       box-shadow: 0 2px 10px rgba(220, 39, 67, 0.3);
     }
 
-    /* CARD 4: MAPS */
-    .card-maps .icon-box {
-      background: rgba(26, 115, 232, 0.16);
-      border: 1px solid rgba(26, 115, 232, 0.35);
-      color: #669df6;
+    /* CARD 4: INDICAÇÃO DE AMIGOS */
+    .card-referral {
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .card-referral .icon-box {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-primary);
+    }
+
+    .badge-referral {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: rgba(212, 175, 55, 0.2);
+      border-left: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-bottom-left-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* SHARED MODAL ENHANCEMENTS */
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #14151a;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.15);
+      text-align: center;
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .attendant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .attendant-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      border-radius: 14px;
+      text-decoration: none;
+      color: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .attendant-option:hover,
+    .attendant-option:active {
+      background: rgba(37, 211, 102, 0.12);
+      border-color: #25D366;
+      transform: translateY(-1px);
+    }
+
+    .attendant-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .attendant-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(37, 211, 102, 0.18);
+      color: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .attendant-name {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .attendant-phone {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* REFERRAL MODAL TABS & FORM */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-gradient);
+      color: #121212;
+    }
+
+    .tab-panel {
+      display: none;
+      text-align: left;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .pill-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn.selected {
+      background: rgba(37, 211, 102, 0.15);
+      border-color: #25D366;
+      color: #ffffff;
+    }
+
+    .preview-box {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: #d8d8df;
+      margin-bottom: 12px;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .friend-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+
+    .friend-card-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+
+    .friend-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .btn-whatsapp-full {
+      width: 100%;
+      background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-whatsapp-full:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary-full {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     /* WI-FI CARD (INTERACTIVE) */
@@ -821,8 +1073,8 @@
         </div>
       </a>
 
-      <!-- 2. WHATSAPP DA LOJA -->
-      <a href="https://wa.me/5588994432868?text=Ol%C3%A1!%20Vim%20pelo%20link%20e%20gostaria%20de%20atendimento" target="_blank" rel="noopener noreferrer" class="link-card card-whatsapp">
+      <!-- 2. WHATSAPP DAS ATENDENTES (SEM MENSAGEM PRONTA) -->
+      <button type="button" onclick="openModal('attendantsModalOverlay')" class="link-card card-whatsapp" style="text-align: left; font-family: inherit;">
         <div class="link-card-left">
           <div class="icon-box">
             <!-- WhatsApp SVG -->
@@ -831,8 +1083,8 @@
             </svg>
           </div>
           <div class="link-texts">
-            <span class="link-title">WhatsApp da Loja</span>
-            <span class="link-sub">(88) 99443-2868 • Atendimento Rápido</span>
+            <span class="link-title">Falar com Atendente</span>
+            <span class="link-sub">WhatsApp • Escolha Júlia ou Alana</span>
           </div>
         </div>
         <div class="arrow-icon">
@@ -840,7 +1092,7 @@
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </div>
-      </a>
+      </button>
 
       <!-- 2B. GRUPO VIP DE CLIENTES -->
       <a href="https://chat.whatsapp.com/LHbryYszXaiAOoeZuEj7K9?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" class="link-card card-vip-group">
@@ -885,18 +1137,23 @@
         </div>
       </a>
 
-      <!-- 4. GOOGLE MAPS / LOCALIZAÇÃO -->
-      <a href="https://maps.app.goo.gl/FzfVCeDgYm2Z1XZ29?g_st=ic" target="_blank" rel="noopener noreferrer" class="link-card card-maps">
+      <!-- 4. INDIQUE 2 AMIGOS (SUBSTITUI COMO CHEGAR) -->
+      <button type="button" onclick="openModal('referralModalOverlay')" class="link-card card-referral" style="text-align: left; font-family: inherit;">
+        <div class="badge-referral">Indicação</div>
         <div class="link-card-left">
           <div class="icon-box">
-            <!-- Map Pin SVG -->
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            <!-- Gift / Share Friend SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12v10H4V12"></path>
+              <path d="M2 7h20v5H2z"></path>
+              <path d="M12 22V7"></path>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
             </svg>
           </div>
           <div class="link-texts">
-            <span class="link-title">Como Chegar à Loja</span>
-            <span class="link-sub">Abrir Rota no Google Maps GPS</span>
+            <span class="link-title">Indique 2 Amigos</span>
+            <span class="link-sub">Convide pelo WhatsApp ou envie os contatos</span>
           </div>
         </div>
         <div class="arrow-icon">
@@ -904,10 +1161,10 @@
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </div>
-      </a>
+      </button>
 
       <!-- 5. PAGAMENTO VIA PIX (QR CODE + CHAVE CNPJ) -->
-      <button type="button" onclick="openPixModal()" class="link-card card-pix" style="text-align: left; font-family: inherit;">
+      <button type="button" onclick="openModal('pixModalOverlay')" class="link-card card-pix" style="text-align: left; font-family: inherit;">
         <div class="link-card-left">
           <div class="icon-box">
             <!-- Pix / QR Code SVG -->
@@ -985,10 +1242,123 @@
 
   </main>
 
+  <!-- Modal Atendentes WhatsApp (Sem mensagem pronta) -->
+  <div id="attendantsModalOverlay" class="modal-overlay" onclick="closeModal('attendantsModalOverlay', event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="attendantsModalTitle">
+      <button type="button" class="modal-close" onclick="closeModal('attendantsModalOverlay')" aria-label="Fechar">×</button>
+      <h3 id="attendantsModalTitle" class="pix-modal-title">Escolha sua Atendente</h3>
+      <p class="pix-modal-sub">Toque para iniciar a conversa direta no WhatsApp</p>
+
+      <div class="attendant-list">
+        <a href="https://wa.me/5588994432868" target="_blank" rel="noopener noreferrer" class="attendant-option">
+          <div class="attendant-info">
+            <div class="attendant-avatar">J</div>
+            <div>
+              <span class="attendant-name">Atendente Júlia</span>
+              <span class="attendant-phone">(88) 99443-2868</span>
+            </div>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+
+        <a href="https://wa.me/5588996152184" target="_blank" rel="noopener noreferrer" class="attendant-option">
+          <div class="attendant-info">
+            <div class="attendant-avatar">A</div>
+            <div>
+              <span class="attendant-name">Atendente Alana</span>
+              <span class="attendant-phone">(88) 99615-2184</span>
+            </div>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Indique 2 Amigos (Modo A + Modo B) -->
+  <div id="referralModalOverlay" class="modal-overlay" onclick="closeModal('referralModalOverlay', event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="referralModalTitle">
+      <button type="button" class="modal-close" onclick="closeModal('referralModalOverlay')" aria-label="Fechar">×</button>
+      <h3 id="referralModalTitle" class="pix-modal-title">Indique 2 Amigos</h3>
+      <p class="pix-modal-sub">Convide no WhatsApp ou envie os contatos para a loja</p>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tabBtnInvite" onclick="switchReferralTab('invite')">Convidar Amigo</button>
+        <button type="button" class="tab-btn" id="tabBtnContacts" onclick="switchReferralTab('contacts')">Enviar 2 Contatos</button>
+      </div>
+
+      <!-- ABA 1: O CLIENTE ENVIA O CONVITE PARA O AMIGO -->
+      <div id="tabPanelInvite" class="tab-panel active">
+        <div class="form-group">
+          <label class="form-label" for="clientNameInvite">Seu nome (para o amigo saber quem indicou):</label>
+          <input type="text" id="clientNameInvite" class="form-input" placeholder="Ex: Maria Silva" oninput="syncClientName(this.value)">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Atendente que vai receber seu amigo:</label>
+          <div class="pill-selector">
+            <button type="button" class="pill-btn selected" id="inviteAttJulia" onclick="selectAttendant('invite', 'julia')">Júlia</button>
+            <button type="button" class="pill-btn" id="inviteAttAlana" onclick="selectAttendant('invite', 'alana')">Alana</button>
+          </div>
+        </div>
+
+        <label class="form-label">Prévia da mensagem pronta:</label>
+        <div id="invitePreview" class="preview-box"></div>
+
+        <button type="button" class="btn-whatsapp-full" onclick="sendInviteToFriend()">
+          Enviar para Amigo no WhatsApp
+        </button>
+        <button type="button" class="btn-secondary-full" onclick="copyInviteMessage()">
+          Copiar Texto + Link
+        </button>
+      </div>
+
+      <!-- ABA 2: O CLIENTE DIGITA 2 CONTATOS E ENVIA PARA A LOJA -->
+      <div id="tabPanelContacts" class="tab-panel">
+        <div class="form-group">
+          <label class="form-label" for="clientNameContacts">Seu nome:</label>
+          <input type="text" id="clientNameContacts" class="form-input" placeholder="Ex: Maria Silva" oninput="syncClientName(this.value)">
+        </div>
+
+        <div class="friend-card">
+          <div class="friend-card-title">1ª Indicação</div>
+          <div class="friend-grid">
+            <input type="text" id="friend1Name" class="form-input" placeholder="Nome do amigo(a) 1">
+            <input type="tel" id="friend1Phone" class="form-input" placeholder="WhatsApp com DDD (ex: 88 99999-9999)">
+          </div>
+        </div>
+
+        <div class="friend-card">
+          <div class="friend-card-title">2ª Indicação</div>
+          <div class="friend-grid">
+            <input type="text" id="friend2Name" class="form-input" placeholder="Nome do amigo(a) 2">
+            <input type="tel" id="friend2Phone" class="form-input" placeholder="WhatsApp com DDD (ex: 88 99999-9999)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Enviar indicações para:</label>
+          <div class="pill-selector">
+            <button type="button" class="pill-btn selected" id="contactsAttJulia" onclick="selectAttendant('contacts', 'julia')">Júlia</button>
+            <button type="button" class="pill-btn" id="contactsAttAlana" onclick="selectAttendant('contacts', 'alana')">Alana</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-whatsapp-full" onclick="sendTwoContactsToStore()">
+          Enviar 2 Contatos para a Loja
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal QR Code Pix -->
-  <div id="pixModalOverlay" class="modal-overlay" onclick="closePixModal(event)">
-    <div class="pix-modal" role="dialog" aria-modal="true" aria-labelledby="pixModalTitle">
-      <button type="button" class="modal-close" onclick="closePixModal()" aria-label="Fechar">×</button>
+  <div id="pixModalOverlay" class="modal-overlay" onclick="closeModal('pixModalOverlay', event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pixModalTitle">
+      <button type="button" class="modal-close" onclick="closeModal('pixModalOverlay')" aria-label="Fechar">×</button>
       <h3 id="pixModalTitle" class="pix-modal-title">Pagamento via Pix</h3>
       <p class="pix-modal-sub">Banco Inter Empresas • Informe o valor ao pagar</p>
 
@@ -1020,6 +1390,16 @@
   </div>
 
   <script>
+    const ATTENDANTS = {
+      julia: { name: 'Júlia', phone: '5588994432868' },
+      alana: { name: 'Alana', phone: '5588996152184' }
+    };
+
+    const referralState = {
+      inviteAttendant: 'julia',
+      contactsAttendant: 'julia'
+    };
+
     function copyTextFallback(text, onSuccess) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
@@ -1039,6 +1419,121 @@
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+    }
+
+    // Controle unificado de modais
+    function openModal(overlayId) {
+      document.getElementById(overlayId).classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (overlayId === 'referralModalOverlay') {
+        updateInvitePreview();
+      }
+    }
+
+    function closeModal(overlayId, event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById(overlayId).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay.open').forEach((el) => el.classList.remove('open'));
+      document.body.style.overflow = '';
+    }
+
+    // Abas do modal de indicação
+    function switchReferralTab(tab) {
+      const isInvite = tab === 'invite';
+      document.getElementById('tabBtnInvite').classList.toggle('active', isInvite);
+      document.getElementById('tabBtnContacts').classList.toggle('active', !isInvite);
+      document.getElementById('tabPanelInvite').classList.toggle('active', isInvite);
+      document.getElementById('tabPanelContacts').classList.toggle('active', !isInvite);
+    }
+
+    function syncClientName(value) {
+      document.getElementById('clientNameInvite').value = value;
+      document.getElementById('clientNameContacts').value = value;
+      updateInvitePreview();
+    }
+
+    function selectAttendant(mode, key) {
+      if (mode === 'invite') {
+        referralState.inviteAttendant = key;
+        document.getElementById('inviteAttJulia').classList.toggle('selected', key === 'julia');
+        document.getElementById('inviteAttAlana').classList.toggle('selected', key === 'alana');
+        updateInvitePreview();
+      } else {
+        referralState.contactsAttendant = key;
+        document.getElementById('contactsAttJulia').classList.toggle('selected', key === 'julia');
+        document.getElementById('contactsAttAlana').classList.toggle('selected', key === 'alana');
+      }
+    }
+
+    function buildInviteMessage(rawName) {
+      const clientName = rawName.trim() || '[seu nome]';
+      const attendant = ATTENDANTS[referralState.inviteAttendant];
+      const friendReply = `Oi! Vim por indicação de ${clientName} e queria conhecer as novidades da David Confecções.`;
+      const storeLink = `https://wa.me/${attendant.phone}?text=${encodeURIComponent(friendReply)}`;
+
+      return `Oi! Estou agora aqui na David Confecções e lembrei de você. Tenho certeza que você ia gostar de conhecer os produtos da loja. Faz assim, clica no link pra ver as novidades ou perguntar por alguma peça, chama a equipe por aqui 👇\n${storeLink}`;
+    }
+
+    function updateInvitePreview() {
+      const name = document.getElementById('clientNameInvite').value;
+      document.getElementById('invitePreview').textContent = buildInviteMessage(name);
+    }
+
+    function requireClientName(inputId) {
+      const input = document.getElementById(inputId);
+      const val = input.value.trim();
+      if (!val) {
+        showToast("Digite seu nome primeiro!");
+        input.focus();
+        return null;
+      }
+      return val;
+    }
+
+    function sendInviteToFriend() {
+      const name = requireClientName('clientNameInvite');
+      if (!name) return;
+      const msg = buildInviteMessage(name);
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyInviteMessage() {
+      const name = requireClientName('clientNameInvite');
+      if (!name) return;
+      const msg = buildInviteMessage(name);
+      copyTextFallback(msg, () => {
+        showToast("Mensagem de indicação copiada!");
+        if (navigator.vibrate) navigator.vibrate(50);
+      });
+    }
+
+    function sendTwoContactsToStore() {
+      const clientName = requireClientName('clientNameContacts');
+      if (!clientName) return;
+
+      const f1Name = document.getElementById('friend1Name').value.trim();
+      const f1Phone = document.getElementById('friend1Phone').value.trim();
+      const f2Name = document.getElementById('friend2Name').value.trim();
+      const f2Phone = document.getElementById('friend2Phone').value.trim();
+
+      if (!f1Name || !f1Phone || !f2Name || !f2Phone) {
+        showToast("Preencha o nome e WhatsApp dos 2 amigos!");
+        return;
+      }
+
+      const attendant = ATTENDANTS[referralState.contactsAttendant];
+      const msg = [
+        `Oi! Sou ${clientName} e estou indicando 2 amigos para conhecerem a David Confecções:`,
+        ``,
+        `1) ${f1Name} - ${f1Phone}`,
+        `2) ${f2Name} - ${f2Phone}`
+      ].join('\n');
+
+      window.open(`https://wa.me/${attendant.phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
     // Função para copiar senha do Wi-Fi com feedback tátil e visual
@@ -1065,18 +1560,6 @@
       });
     }
 
-    // Modal Pix
-    function openPixModal() {
-      document.getElementById('pixModalOverlay').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePixModal(event) {
-      if (event && event.target !== event.currentTarget) return;
-      document.getElementById('pixModalOverlay').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
     function copyPixKey() {
       const pixKey = "61631739000196";
       copyTextFallback(pixKey, () => {
@@ -1101,8 +1584,10 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePixModal();
+      if (e.key === 'Escape') closeAllModals();
     });
+
+    updateInvitePreview();
 
     function showToast(message) {
       const toast = document.getElementById('toast');
