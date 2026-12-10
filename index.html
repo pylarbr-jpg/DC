@@ -1139,7 +1139,7 @@
 
       <!-- 4. INDIQUE 2 AMIGOS (SUBSTITUI COMO CHEGAR) -->
       <button type="button" onclick="openModal('referralModalOverlay')" class="link-card card-referral" style="text-align: left; font-family: inherit;">
-        <div class="badge-referral">Indicação</div>
+        <div class="badge-referral">R$ 20 OFF</div>
         <div class="link-card-left">
           <div class="icon-box">
             <!-- Gift / Share Friend SVG -->
@@ -1153,7 +1153,7 @@
           </div>
           <div class="link-texts">
             <span class="link-title">Indique 2 Amigos</span>
-            <span class="link-sub">Convide pelo WhatsApp ou envie os contatos</span>
+            <span class="link-sub">Dê R$ 20 de desconto no WhatsApp ou envie contatos</span>
           </div>
         </div>
         <div class="arrow-icon">
@@ -1472,10 +1472,10 @@
     function buildInviteMessage(rawName) {
       const clientName = rawName.trim() || '[seu nome]';
       const attendant = ATTENDANTS[referralState.inviteAttendant];
-      const friendReply = `Oi! Vim por indicação de ${clientName} e queria conhecer as novidades da David Confecções.`;
+      const friendReply = `Oi! Vim por indicação de ${clientName} e quero ativar meus R$ 20 de desconto.`;
       const storeLink = `https://wa.me/${attendant.phone}?text=${encodeURIComponent(friendReply)}`;
 
-      return `Oi! Estou agora aqui na David Confecções e lembrei de você. Tenho certeza que você ia gostar de conhecer os produtos da loja. Faz assim, clica no link pra ver as novidades ou perguntar por alguma peça, chama a equipe por aqui 👇\n${storeLink}`;
+      return `Oi! Estou aqui na David Confecções 😊 e ganhei duas indicações premiadas e você será uma delas, você tem R$ 20 de desconto na primeira compra a partir de R$ 100. Toque aqui para falar com a equipe e ativar seu desconto. 👇\n${storeLink}\nSeu desconto vale por 7 dias depois que você chamar a loja.`;
     }
 
     function updateInvitePreview() {
